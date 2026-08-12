@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Anshu 🌸</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,100,200,.25), transparent 30%),
+    radial-gradient(circle at 80% 80%, rgba(100,120,255,.25), transparent 30%),
+    linear-gradient(135deg, #080014, #210038, #05000d);
+}
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 45px 45px;
+  opacity: .35;
+  animation: stars 15s linear infinite;
+}
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(45px); }
+}
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.title {
+  font-size: clamp(38px, 9vw, 85px);
+  font-weight: 900;
+  text-shadow:
+    0 0 10px #ff9de2,
+    0 0 30px #ff4fc3,
+    0 0 60px #875cff;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+.subtitle {
+  margin-top: 12px;
+  color: #ffd9f4;
+  font-size: 18px;
+}
+.card {
+  width: min(90%, 650px);
+  margin-top: 30px;
+  padding: 35px 25px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow: 0 0 35px rgba(255,80,200,.2);
+}
+.name {
+  font-size: 48px;
+  font-weight: bold;
+  color: #ffb9e9;
+  text-shadow: 0 0 25px #ff4fc3;
+}
+.message {
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 17px;
+  color: #f7e8f5;
+}
+.birthday {
+  display: none;
+  font-size: clamp(35px, 8vw, 70px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow:
+    0 0 10px #fff,
+    0 0 25px #ff69c9,
+    0 0 50px #9d6cff;
+  animation: birthdayGlow .8s infinite alternate;
+}
+@keyframes birthdayGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.time-box {
+  min-width: 80px;
+  padding: 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,180,230,.3);
+}
+.number {
+  font-size: 28px;
+  font-weight: bold;
+}
+.label {
+  font-size: 11px;
+  color: #ffc9ed;
+}
+button {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(90deg, #ff4fb3, #805cff);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,80,190,.4);
+}
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 18px;
+  z-index: 10;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+.firework {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  z-index: 9;
+  box-shadow:
+    0 -80px 0 #ff69b4,
+    56px -56px 0 #ffd166,
+    80px 0 0 #7df9ff,
+    56px 56px 0 #c77dff,
+    0 80px 0 #ff69b4,
+    -56px 56px 0 #ffd166,
+    -80px 0 0 #7df9ff,
+    -56px -56px 0 #c77dff;
+  animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+  0% {
+    transform: scale(.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="container">
+  <div id="normalScreen">
+    <div class="title">
+      HAPPY BIRTHDAY
+    </div>
+    <div class="subtitle">
+      ✨ A special anime episode is coming... ✨
+    </div>
+    <div class="card">
+      <div class="name">
+        🌸 ANSHU 🌸
+      </div>
+      <p class="message">
+        Someone special was born on this day... 💗<br><br>
+        Get ready for another beautiful chapter
+        filled with happiness, laughter and memories. 🌙✨
+      </p>
+      <h2>🎂 Birthday Countdown 🎂</h2>
+      <div class="countdown">
+        <div class="time-box">
+          <div class="number" id="days">00</div>
+          <div class="label">DAYS</div>
+        </div>
+        <div class="time-box">
+          <div class="number" id="hours">00</div>
+          <div class="label">HOURS</div>
+        </div>
+        <div class="time-box">
+          <div class="number" id="minutes">00</div>
+          <div class="label">MINUTES</div>
+        </div>
+        <div class="time-box">
+          <div class="number" id="seconds">00</div>
+          <div class="label">SECONDS</div>
+        </div>
+      </div>
+      <button onclick="toggleMusic()">
+        🎵 Play Birthday Music
+      </button>
+    </div>
+  </div>
+  <div id="birthdayScreen" class="birthday">
+    🎉 HAPPY<br>
+    BIRTHDAY<br>
+    ANSHU 🎉
+    <div style="font-size:22px;margin-top:25px;">
+      🌸💗✨ You are the main character today! ✨💗🌸
+    </div>
+    <div style="font-size:18px;margin-top:20px;">
+      May your new chapter be full of happiness,
+      laughter and beautiful memories. 🫶
+    </div>
+  </div>
+</div>
+<audio id="music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+<script>
+const normalScreen = document.getElementById("normalScreen");
+const birthdayScreen = document.getElementById("birthdayScreen");
+const now = new Date();
+/*
+   Anshu's birthday:
+   August 13
+*/
+const birthdayMonth = 7;
+const birthdayDay = 13;
+/* Find next birthday */
+let birthdayYear = now.getFullYear();
+if (
+  now.getMonth() > birthdayMonth ||
+  (now.getMonth() === birthdayMonth &&
+   now.getDate() > birthdayDay)
+) {
+  birthdayYear++;
+}
+const birthdayDate = new Date(
+  birthdayYear,
+  birthdayMonth,
+  birthdayDay,
+  0, 0, 0
+);
+/* Check if TODAY is August 13 */
+function isBirthdayToday() {
+  const current = new Date();
+  return (
+    current.getMonth() === birthdayMonth &&
+    current.getDate() === birthdayDay
+  );
+}
+/* Countdown */
+function updateCountdown() {
+  if (isBirthdayToday()) {
+    showBirthday();
+    return;
+  }
+  const current = new Date().getTime();
+  const target = birthdayDate.getTime();
+  const difference = target - current;
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+/* Birthday mode */
+let birthdayStarted = false;
+function showBirthday() {
+  if (birthdayStarted) return;
+  birthdayStarted = true;
+  normalScreen.style.display = "none";
+  birthdayScreen.style.display = "block";
+  startConfetti();
+  startFireworks();
+}
+/* Confetti */
+function startConfetti() {
+  setInterval(() => {
+    const piece = document.createElement("div");
+    piece.className = "confetti";
+    piece.style.left =
+      Math.random() * 100 + "vw";
+    piece.style.background =
+      `hsl(${Math.random() * 360}, 100%, 70%)`;
+    piece.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+    piece.style.transform =
+      `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(piece);
+    setTimeout(() => {
+      piece.remove();
+    }, 5000);
+  }, 80);
+}
+/* Fireworks */
+function startFireworks() {
+  setInterval(() => {
+    const firework = document.createElement("div");
+    firework.className = "firework";
+    firework.style.left =
+      (10 + Math.random() * 80) + "vw";
+    firework.style.top =
+      (15 + Math.random() * 55) + "vh";
+    document.body.appendChild(firework);
+    setTimeout(() => {
+      firework.remove();
+    }, 1000);
+  }, 700);
+}
+/* Music */
+const music = document.getElementById("music");
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+</script>
+</body>
+</html>
